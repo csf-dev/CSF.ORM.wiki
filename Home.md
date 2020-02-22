@@ -1,6 +1,6 @@
-<div style="background: #EE9; border: 1px solid #DA6; padding: 0.8em;">
-This wiki is not yet complete. <a href="https://github.com/csf-dev/CSF.ORM/issues/10">Issue #10</a> is open to complete it.
-</div>
+*This wiki is not yet complete. <a href="https://github.com/csf-dev/CSF.ORM/issues/10">Issue #10</a> is open to complete it.*
+
+---
 
 # API for ORMs
 This repository contains projects and NuGet packages relating to the usage of [Object-relational mapping (ORM)] systems in .NET (framework and dotnet core). They are primarily aimed at users of [NHibernate].
