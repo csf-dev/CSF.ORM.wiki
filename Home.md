@@ -24,7 +24,7 @@ Your application should also make use of **dependency injection**, through eithe
 ## Unit testing
 For the purpose of unit testing or perhaps rapid prototyping, there is a naïve in-memory implementation of the API available. You can find this in the **CSF.ORM** project [in the **InMemory** namespace].
 
-[the `Entity<T>` base class]: Entities
+[the `IEntity` interface or the `Entity<T>` base class]: Entities
 [the interfaces `IQuery` & `IPersister`]: OrmAbstractions
 [the `IEntityData` interface]: OrmEntityExtensions
 [in the **InMemory** namespace]: InMemoryImplementation
