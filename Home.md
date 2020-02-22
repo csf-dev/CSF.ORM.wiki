@@ -15,7 +15,7 @@ The intent behind these packages is to provide an API which may be consumed dire
 [NHibernate]: https://nhibernate.info/
 
 ## Using these packages
-Use [the `Entity<T>` base class] for your domain entities for a concise and consistent way to express entity identity and compare for equality.
+Use [the `IEntity` interface or the `Entity<T>` base class] for your domain entities for a concise and consistent way to express entity identity and compare for equality.
 
 Your domain logic/business logic projects should not depend upon the ORM/NHibernate directly. Instead depend upon **CSF.ORM** and optionally **CSF.ORM.Entities**. Perform the majority of your data-access using the API provided by [the interfaces `IQuery` & `IPersister`] and, if using the **Entities** library, [the `IEntityData` interface].
 
