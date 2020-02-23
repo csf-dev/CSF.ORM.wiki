@@ -15,14 +15,26 @@ The intent behind these packages is to provide an API which may be consumed dire
 [NHibernate]: https://nhibernate.info/
 
 ## Using these packages
-Use [the `IEntity` interface or the `Entity<T>` base class] for your domain entities for a concise and consistent way to express entity identity and compare for equality.
+### Optional: Use the entities package
+You may use [the `IEntity` interface or the `Entity<T>` base class] for your domain entities. This offers a concise and consistent way to express entity identity and compare for equality.
 
-Your domain logic/business logic projects should not depend upon the ORM/NHibernate directly. Instead depend upon **CSF.ORM** and optionally **CSF.ORM.Entities**. Perform the majority of your data-access using the API provided by [the interfaces `IQuery` & `IPersister`] and, if using the **Entities** library, [the `IEntityData` interface].
+### Use the ORM abstractions in your business logic
+Your domain logic/business logic projects should not depend upon the ORM/NHibernate directly. Instead depend upon the package **CSF.ORM**.
 
-Your application should also make use of **dependency injection**, through either the dotnet core built-in dependency injection or one of the many frameworks available. In production, the APIs listed above should be configured to be provided using 'real' implementations of the ORM/NHibernate stack.
+If you chose to use the `IEntity` interface for your entities (above) then you may also use the package **CSF.ORM.Entities** for some added convenience.
 
-## Unit testing
-For the purpose of unit testing or perhaps rapid prototyping, there is a naïve in-memory implementation of the API available. You can find this in the **CSF.ORM** project [in the **InMemory** namespace].
+Your business logic should perform most of its data access using either a combination of [the interfaces `IQuery` & `IPersister`], or via [the `IEntityData` interface] if you are using the `IEntity interface`.
+
+### Dependency-inject production implementations
+Your application should make use of **dependency injection**, through the dotnet core built-in dependency injection and/or one of the many frameworks available.
+
+In production, the injected APIs listed above should be provided using a production ORM. This repository has two NuGet packages for this purpose:
+
+* **CSF.ORM.NHibernate4** for apps which use NHibernate version 4.x
+* **CSF.ORM.NHibernate5** for apps which use NHibernate version 5.x
+
+### Use in-memory implementations for unit testing
+When unit testing, *or perhaps for rapid prototyping*, use an in-memory implementation which does not use a real ORM stack. There is a naïve in-memory implementation available in the **CSF.ORM** NuGet package [in the **InMemory** namespace]. This should be sufficient for unit testing.
 
 [the `IEntity` interface or the `Entity<T>` base class]: Entities
 [the interfaces `IQuery` & `IPersister`]: OrmAbstractions

@@ -1,3 +1,1 @@
-# OrmEntityExtensions
-
-[Home](Home.md)
+*to-do: write about the integration library for the ORM API and the entities library*

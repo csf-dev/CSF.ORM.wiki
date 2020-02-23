@@ -3,7 +3,7 @@ The package **CSF.ORM** provides a small abstraction around a set of commonly-us
 * `IQuery`
 * `IPersister`
 
-## Query functionality
+## The Query service
 The `IQuery` interface provides the following functions:
 
 ### Get<T>
@@ -19,12 +19,12 @@ For further information, read about [when to use Theorise and when to use Get].
 ### Query
 The `Query<T>` method returns an `IQueryable<T>` object, upon which further Linq may be used. This provides an API with which to write dynamic queries upon the data-source.
 
-The ORM API also provides a number of additional [Linq extension methods] which add additional functionality to `IQueryable<T>` objects.
+The ORM API also provides a number of [Linq extension methods] which add additional functionality to `IQueryable<T>` objects.
 
 [Linq extension methods]: LinqExtensionMethods
 
-## Persister functionality
-With all of the following methods, the 'Async' versions have identical functionality but use an async API, which will provide performance improvements when used in a suitable application architecture.
+## The Persister service
+These are the methods exposed by the `IPersister` interface. All of the following methods have synchronous and also `Async` versions. The async methods have identical functionality but use an async API, which will provide performance improvements when used in a suitable application architecture.
 
 ### Add & AddAsync
 These methods add a new object to the data-store which does not already exist there. The return value is that of the object identity/primary key value.
