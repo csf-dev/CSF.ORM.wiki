@@ -35,8 +35,21 @@ Put simply, entity objects are identity-equal if their identities are equal (see
 ## Equality for identity objects
 Identities are *immutable value objects* (not to be confused with value types; they are classes, not structs). As such, their default `Equals` method has been overridden.
 
-Two identity objects are equal if their identity values are equal **and** their entity types are *compatible*. Two entity types are deemed compatible if:
+Two identity objects are equal if their identity values are equal **and** their entity types are *compatible*. Two entity types are deemed compatible if either:
 * They are the same type
 * Both types share a common base type, which:
     * Is not `System.Object`
     * Is not decorated with `[IgnoreForIdentityEquality]`
+
+### Warning: Avoid `==` for comparing identities
+Do not use the `==` operator to compare identity instances for equality. For covariance to work, identities are referenced and assigned by the interface `IIdentity<T>` and not by their concrete type. This means that operator overloads would not be used, even if they did exist. To avoid confusion, the `==` operator *has intentionally not been overloaded* for identity types.
+
+**To correctly compare identities for equality** where either might be `null`, use the `Object.Equals(object, object)` method.
+
+### The `[IgnoreForIdentityEquality]` attribute
+An attribute is available for entity classes which is useful in two scenarios:
+
+* If you wish to create your own general base class for all entity types
+* If your ORM mapping strategy means that 'sibling' classes (subclasses of a common base entity) could coexist with duplicate identity/primary key values
+
+In these cases, those base classes should be decorated with `[IgnoreForIdentityEquality]`. This will prevent the identity-equality algorithm from treating entities as equal when they are not.

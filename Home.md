@@ -1,7 +1,7 @@
 # API for ORMs
 This repository contains projects and NuGet packages relating to the usage of [Object-relational mapping (ORM)] systems in .NET (framework and dotnet core). They are primarily aimed at users of [NHibernate].
 
-The intent behind these packages is to provide an API which may be consumed directly from **domain/business logic** code for the majority of day-to-day usage of the ORM. This comes with a few benefits:
+The intent behind these packages is to provide an API which [may be consumed directly from **domain/business logic** code] for the majority of day-to-day usage of the ORM. This comes with a few benefits:
 
 * Domain logic does not require a direct dependency upon NHibernate
 * No need to write boilerplate *repository-style* logic to encapsulate the majority of data access
@@ -9,10 +9,11 @@ The intent behind these packages is to provide an API which may be consumed dire
 
 [Object-relational mapping (ORM)]: https://en.wikipedia.org/wiki/Object-relational_mapping
 [NHibernate]: https://nhibernate.info/
+[may be consumed directly from **domain/business logic** code]: IntendedUsage
 
 ## Using these packages
 ### Optional: Use the entities package
-You may use [the `IEntity` interface or the `Entity<T>` base class] for your domain entities. This offers a concise and consistent way to express entity identity and compare for equality.
+You may use [the `IEntity` interface or the `Entity<T>` base class] for your domain entities. This offers a concise and consistent way to express entity identity and compare for equality. These types are provided by the NuGet package **CSF.Entities**.
 
 ### Use the ORM abstractions in your business logic
 Your domain logic/business logic projects should not depend upon the ORM/NHibernate directly. Instead depend upon the package **CSF.ORM**.
@@ -36,3 +37,8 @@ When unit testing, *or perhaps for rapid prototyping*, use an in-memory implemen
 [the interfaces `IQuery` & `IPersister`]: OrmAbstractions
 [the `IEntityData` interface]: OrmEntityExtensions
 [in the **InMemory** namespace]: InMemoryImplementation
+
+### Test your ORM config with the persistence tester
+The package **CSF.PersistenceTester** is not intended for your production logic. Rather it is a utility which helps write [*automated tests* for your ORM configuration], such as mappings.
+
+[*automated tests* for your ORM configuration]: ThePersistenceTester
